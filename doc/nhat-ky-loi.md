@@ -12,11 +12,11 @@
 
 | Ban | Smoke test (make bug N=..) | tb_mul16 (make bug N=.. TB_TOP=tb_mul16) |
 |-----|--------------------------------|------------------------------------------|
-| 1   |                                |                                          |
-| 2   |                                |                                          |
-| 3   |                                |                                          |
-| 4   |                                |                                          |
-| 5   |                                |                                          |
+| 1   |PASS: 206/206 phep nhan dung    |                                          |
+| 2   |PASS: 206/206 phep nhan dung    |                                          |
+| 3   |FAIL: 93/206 phep nhan sai      |                                          |
+| 4   |FAIL: 204/206 phep nhan sai     |                                          |
+| 5   |PASS: 206/206 phep nhan dung    |                                          |
 
 ## Ban 1
 

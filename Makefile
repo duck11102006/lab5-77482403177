@@ -57,5 +57,5 @@ clean:
 N ?= 1
 bug:
 	@mkdir -p sim
-	verilator --binary --timing --trace -Wno-fatal -j 0 --top-module  $(TB_TOP) -Mdir sim/obj_bug$(TB_TOP) rtl_loi/mul16_l$(N).sv $(TB)
+	verilator --binary --timing --trace -Wno-fatal -j 0 --top-module $(TB_TOP) -Mdir sim/obj_bug$(N)_$(TB_TOP) rtl_loi/mul16_l$(N).sv $(TB)
 	./sim/obj_bug$(N)_$(TB_TOP)/V$(TB_TOP)
