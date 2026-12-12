@@ -2,11 +2,11 @@
 
 ## Loi trong rtl/mul16.sv (buoc 2)
 
-- Smoke test (make sim):
-- tb_mul16 (make sim TB_TOP=tb_mul16), dong LOI dau tien:
-- Tren dang song: phep nhan nao, thoi diem, tin hieu nao khac voi dac ta:
-- Vi sao smoke test khong thay:
-- Dong RTL sai va cach sua:
+- Smoke test (make sim): PASS: 206/206 phep nhan dung
+- tb_mul16 (make sim TB_TOP=tb_mul16), dong LOI dau tien: LOI t=205000: ket qua thu 1 p=0x00000000, mong doi 0x0000008f
+- Tren dang song: phep nhan nao, thoi diem, tin hieu nao khac voi dac ta: Phep nhan 13 x 11 (t=35-205 ns). Ngay chu ky CALC dau tien (cnt=0), driver da doi a, b sang du lieu rac sau canh trao doi, nen b[cnt] khac mplier[0] trong mo hinh (make trace A=13 B=11 W=16), khien acc cong sai theo gia tri rac cua b thay vi mplier[0].
+- Vi sao smoke test khong thay: Smoke test giu nguyen a, b trong suot qua trinh tinh (chi doi khi goi nhan() lan sau), nen b[cnt] vo tinh khop mplier[0].
+- Dong RTL sai va cach sua: rtl/mul16.sv dong 57: sua `if (b[cnt]) acc <= acc + mcand;` thanh `if (mplier[0]) acc <= acc + mcand;` theo bang Datapath (muc 6 dac ta).
 
 ## 5 ban RTL cua giang vien
 
@@ -17,6 +17,8 @@
 | 3   |FAIL: 93/206 phep nhan sai      |                                          |
 | 4   |FAIL: 204/206 phep nhan sai     |                                          |
 | 5   |PASS: 206/206 phep nhan dung    |                                          |
+
+Smoke test khong bao gio thu: backpressure (`resp_ready` luon bang 1) va gui yeu cau lien tuc khi `req_ready = 0` hoac thay doi `a, b` ngay sau canh trao doi (`req_valid` chi bat khi bo nhan dang ranh).
 
 ## Ban 1
 
